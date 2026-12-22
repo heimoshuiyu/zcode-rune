@@ -9,6 +9,12 @@
 
 `zcode-rune` is a native Rust desktop client for ZCode local agent workflows, built on the MIT-licensed [Rune](https://github.com/anomalyco/rune) UI framework. It focuses on fast startup, low memory use, a faithful ZCode-style interface, and a thin local Node bridge that talks to a `zai-org/ZCode` checkout or a bundled standalone runtime.
 
+## Demo
+
+https://github.com/user-attachments/assets/2cdb7b19-abd1-403e-b350-19dbcd6bbe91
+
+*Side-by-side comparison on Apple M1 (27.25 s, 1440p60, silent; real-time playback except the 0.2× slow-mo send-latency scene): Rune Rewrite vs Original Electron 4.2.1. Note: the recorded app UI inside the windows is in Chinese; overlay titles and metrics are in English.*
+
 ## Features
 
 - Streaming v4 chat with incremental Markdown, thinking blocks, tool calls, permission prompts, and conversation snapshots/deltas.
