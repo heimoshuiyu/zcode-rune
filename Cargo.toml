@@ -1,0 +1,53 @@
+[package]
+name = "zcode-rune"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99.1"
+description = "Unofficial native desktop client for ZCode built on the Rune UI framework"
+license = "MIT"
+authors = ["zcode-rune contributors"]
+repository = "https://github.com/heimoshuiyu/zcode-rune"
+homepage = "https://github.com/heimoshuiyu/zcode-rune"
+readme = "README.md"
+keywords = ["zcode", "rune", "desktop", "ai", "coding-agent"]
+categories = ["gui", "development-tools"]
+autobins = true
+
+[[bin]]
+name = "zcode-rune"
+path = "src/main.rs"
+
+[features]
+default = ["tooling"]
+# Forward Rune's agent tooling flags (--snap/--tree/--script/--trace/...) explicitly.
+# Use `--no-default-features` for lean non-tooling builds.
+tooling = ["rune/tooling"]
+# Embed the compressed standalone runtime pack (ZCRPACK1, zstd) and default to --live.
+embedded-runtime = ["dep:rune-zstd"]
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "521264d37095fc50112d955e08dfcfebd3f56433", features = ["native-file-dialog"] }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "521264d37095fc50112d955e08dfcfebd3f56433", features = ["markdown", "mermaid", "math"] }
+rune-kit-core = { git = "https://github.com/anomalyco/rune", rev = "521264d37095fc50112d955e08dfcfebd3f56433" }
+rune-core = { git = "https://github.com/anomalyco/rune", rev = "521264d37095fc50112d955e08dfcfebd3f56433" }
+memchr = "2"
+rune-zstd = { git = "https://github.com/anomalyco/rune", rev = "521264d37095fc50112d955e08dfcfebd3f56433", optional = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hayro = "=0.10.0"
+qrcode = { version = "=0.14.1", default-features = false }
+
+[profile.dev]
+# Keep debug info light for the large Rune dependency graph.
+debug = 1
+
+[profile.release]
+# Optimized desktop build: sizeable speedup without heavy LTO/PGO build times.
+opt-level = 3
+strip = "symbols"
+
+[profile.release-thin]
+inherits = "release"
+lto = "thin"
+codegen-units = 16
+strip = "symbols"

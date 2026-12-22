@@ -1,0 +1,19 @@
+{
+  "name": "zcode-rune-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Thin NDJSON Local Host bridge for ZCode Rune (--demo offline / --live ZCode services)",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "zcode-rune-bridge": "./index.mjs"
+  },
+  "scripts": {
+    "demo": "node index.mjs --demo",
+    "live": "node index.mjs --live",
+    "test:demo": "node test-demo.mjs"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>ai.zcode.rune</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>ZCode Rune</name>
+  <summary>Unofficial native desktop client for ZCode built on the Rune UI framework</summary>
+  <description>
+    <p>ZCode Rune is an unofficial native desktop client for ZCode built with Rust and the Rune UI framework.</p>
+    <p>It provides an offline deterministic demo backend and an optional live mode that connects to ZCode's local services through a thin Node bridge.</p>
+  </description>
+  <launchable type="desktop-id">ai.zcode.rune.desktop</launchable>
+  <url type="homepage">https://github.com/heimoshuiyu/zcode-rune</url>
+  <developer id="ai.zcode.rune">
+    <name>zcode-rune contributors</name>
+  </developer>
+  <categories>
+    <category>Development</category>
+    <category>Utility</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-21">
+      <description>
+        <p>Initial open-source release with Linux x64, macOS arm64 and Windows x64 packages.</p>
+      </description>
+    </release>
+  </releases>
+</component>

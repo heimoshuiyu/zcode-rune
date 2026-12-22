@@ -1,0 +1,28 @@
+# Build artifacts and local generated files
+/target
+/target/runtime-pack-*.zst
+/dist/
+__pycache__/
+*.pyc
+*.mp4
+*.jsonl
+*.zst
+
+# Stray screenshots/snapshots outside the bundled assets; keep bundled icon PNGs tracked.
+*.png
+!assets/**/*.png
+!packaging/icons/**/*.png
+
+# Local secrets and environment files
+.env
+.env.*
+*.key
+*.pem
+*.sqlite
+*.sqlite-*
+*.db
+*.log
+
+# OS metadata
+.DS_Store
+Thumbs.db

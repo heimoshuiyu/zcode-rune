@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.5
+Name=ZCode Rune
+GenericName=AI Coding Client
+Comment=Unofficial native desktop client for ZCode built on the Rune UI framework
+Exec=zcode-rune %U
+Icon=ai.zcode.rune
+Terminal=false
+Categories=Development;
+StartupNotify=true
+StartupWMClass=ai.zcode.rune
+MimeType=x-scheme-handler/zcode-rune;

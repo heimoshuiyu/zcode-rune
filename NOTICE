@@ -1,0 +1,36 @@
+# NOTICE
+
+## Unofficial project and trademark statement
+
+`zcode-rune` is an independent, unofficial open-source desktop client and is not affiliated with, endorsed by, or sponsored by Zhipu AI / Z.AI, Anomaly, or any other trademark holder.
+
+`zcode-rune` interacts with ZCode local services and is built with the Rune UI framework, but no upstream project or company has reviewed, approved, or endorsed this repository. Apache License 2.0, Section 6 does not grant permission to use trade names, trademarks, service marks, or product names of the licensor; all third-party names, product names, logos, and brand assets remain the property of their respective owners. See `assets/SOURCES.md` for bundled asset provenance and trademark notes.
+
+## License of this repository
+
+First-party source code and documentation authored in this repository are licensed under the MIT License in the root `LICENSE` file (Copyright (c) 2026 zcode-rune contributors).
+
+## Upstream ZCode license and notice copies
+
+`assets/ZCODE-LICENSE-Apache-2.0.txt` and `assets/ZCODE-NOTICE.md` (also copied to `packaging/licenses/`) are verbatim upstream copies from `zai-org/ZCode` (Apache License 2.0). They apply only to upstream ZCode components and assets used or derived by this repository (including `assets/Z.svg`, `docs/i18n-phase1.json`, `docs/theme-tokens-computed.json`, and ZCode code bundled by the optional runtime pack), not to this repository's own MIT-licensed first-party code. See `THIRD-PARTY-NOTICES.md` for details.
+
+## Release packages (v0.1.0)
+
+- **Unsigned builds:** v0.1.0 release packages for Linux x86_64, macOS arm64, and Windows x86_64 are unsigned (no Apple Developer ID notarization, no Windows Authenticode certificate, no repository signing keys). Users should verify `SHA256SUMS` from the release and follow the Gatekeeper/SmartScreen instructions in the release notes.
+- **Bundled Node.js 24 LTS:** Release packages bundle a stripped official Node.js 24 LTS runtime (`node` / `node.exe` only, without npm/npx/corepack) alongside the app, outside `runtime-pack.zst`. Node.js is MIT-licensed; its official license file is shipped as `NODE-LICENSE.txt`.
+- **Bundled Office preview sidecar:** v0.1.0 bundles `zcode-office-engine` (compiled from `anomalyco/opencode`'s MIT-licensed `opencode-office-engine` 0.5.1.14, using Apache-2.0 `openooxml/betteroffice` and MIT/Apache-2.0 `vello`) for read-only `.docx` / `.xlsx` / `.pptx` preview. Their license and notice texts are shipped in `packaging/licenses/` and each package's `licenses/` directory.
+- **Target matrix (unmaintained POC):** v0.1.0 provides Linux x86_64 (`.tar.gz`, `.deb`, `.AppImage`), macOS arm64 (`.dmg` with `ZCode Rune.app`), and Windows x86_64 (portable `.zip` and per-user NSIS `setup.exe`). Linux arm64 and macOS Intel (x86_64) are not included.
+- **Bundled third-party notices:** Static license texts are collected under `packaging/licenses/`. Runtime packs include `licenses/` with ZCode Apache-2.0 license/notice, ZCode third-party notices and inventory (staged at package time), and `node-pty`, `@napi-rs/keyring`, and `playwright-core` licenses.
+
+## Attribution summary
+
+- `zai-org/ZCode` — Apache-2.0 (Copyright 2026 Z.AI Co., Ltd); upstream license and notice copies in `assets/ZCODE-LICENSE-Apache-2.0.txt` and `assets/ZCODE-NOTICE.md` (also `packaging/licenses/`).
+- `anomalyco/rune` — MIT License (Copyright (c) 2026 Anomaly); pinned Cargo git dependency (`https://github.com/anomalyco/rune`, revision `521264d37095fc50112d955e08dfcfebd3f56433`), not vendored into this repository; license text and Rune third-party notices in `packaging/licenses/`.
+- `anomalyco/opencode` — MIT License (Copyright (c) 2025 opencode); source for adapted terminal VT code (`src/vt/`) and static HTML preview (`src/ui/html_preview/`).
+- Node.js 24 LTS — MIT License (Copyright Node.js contributors); bundled runtime in release packages with `NODE-LICENSE.txt`.
+- Ghostty / `libghostty-vt` — MIT License (Copyright (c) 2024 Mitchell Hashimoto, Ghostty contributors); optional linked native terminal library on Linux x86_64.
+- Lucide Icons — ISC License (Copyright (c) 2026 Lucide Icons and Contributors); icon path data in `src/icons.rs`.
+- Feather Icons — MIT License (Copyright (c) 2013-present Cole Bemis); Lucide icons derived from Feather in `src/icons.rs`.
+- Bundled provider, plugin, document-skill, CLI, and channel icons plus `Z.svg` — see `assets/SOURCES.md` for per-file provenance and the trademark notice.
+
+Full third-party license texts and further details are in `THIRD-PARTY-NOTICES.md`.
